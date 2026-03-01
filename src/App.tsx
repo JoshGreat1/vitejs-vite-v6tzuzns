@@ -482,25 +482,31 @@ export default function App() {
     else setParsedSms({amount: 0, type: "debit", merchant: "Transaction", error:true});
   };
 
-  const addTx = ()=>{
+  const addTx = async ()=>{
     if(!form.merchant||!form.amount) return;
     const newTx={id:Date.now(),merchant:form.merchant,amount:parseFloat(form.amount),type:form.type,category:form.category,note:form.note,date:`${today()}, ${timeNow()}`};
     setTxs(t=>[newTx,...t]);
-    setStreak(s=>{const ns=s+1;save("moni-streak",ns);return ns;});
-    setModal(null); setForm({merchant:"",amount:"",type:"debit",category:"food",note:""});
-    setSmsText(""); setParsedSms(null);
+    const ns=streak+1;
+    setStreak(ns);
+    await save("moni-streak",ns);
+    setModal(null);
+    setForm({merchant:"",amount:"",type:"debit",category:"food",note:""});
+    setSmsText("");
+    setParsedSms(null);
   };
 
-  const addIncome = ()=>{
+  const addIncome = async ()=>{
     if(!incomeForm.source||!incomeForm.amount) return;
     setIncomes(i=>[{id:Date.now(),...incomeForm,amount:parseFloat(incomeForm.amount),date:today()},...i]);
-    setModal(null); setIncomeForm({source:"",amount:"",savings:30,obligations:20,spending:50});
+    setModal(null);
+    setIncomeForm({source:"",amount:"",savings:30,obligations:20,spending:50});
   };
 
-  const saveGoal = ()=>{
+  const saveGoal = async ()=>{
     if(!goalForm.amount) return;
     setGoals(g=>({...g,[goalForm.category]:parseFloat(goalForm.amount)}));
-    setModal(null); setGoalForm({category:"food",amount:""});
+    setModal(null);
+    setGoalForm({category:"food",amount:""});
   };
 
   const setAlloc=(key: string, val: number)=>{
@@ -1060,7 +1066,7 @@ Health: ${healthScore}/100 | Streak: ${streak} days`;
     const [n, setN] = useState(profile?.name||"");
     const [it, setIt] = useState(profile?.incomeType||"salary");
     const [cy, setCy] = useState(profile?.cycle||"monthly");
-    const save_ = ()=>{ setProfile({...profile,name:n,incomeType:it,cycle:cy}); setModal(null); };
+    const save_ = async ()=>{ const p={name:n,incomeType:it,cycle:cy}; setProfile(p); await save("moni-profile",p); setModal(null); };
     return(
       <div className="mo" onClick={e=>e.target===e.currentTarget&&setModal(null)}>
         <div className="md">
