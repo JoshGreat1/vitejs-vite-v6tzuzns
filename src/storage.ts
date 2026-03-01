@@ -5,11 +5,10 @@ export async function save(key: string, value: unknown): Promise<void> {
     const { error } = await supabase
       .from('items')
       .upsert({
-        id: key,
         title: key,
         description: 'Storage entry',
         metadata: { value }
-      }, { onConflict: 'id' })
+      }, { onConflict: 'title' })
 
     if (error) console.warn("Storage save failed", error)
   } catch (e) {
@@ -22,7 +21,7 @@ export async function load<T>(key: string, fallback: T): Promise<T> {
     const { data, error } = await supabase
       .from('items')
       .select('metadata')
-      .eq('id', key)
+      .eq('title', key)
       .maybeSingle()
 
     if (error || !data) return fallback
@@ -37,7 +36,7 @@ export async function remove(key: string): Promise<void> {
     await supabase
       .from('items')
       .delete()
-      .eq('id', key)
+      .eq('title', key)
   } catch {
   }
 }
