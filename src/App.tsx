@@ -238,6 +238,7 @@ input[type=range]{flex:1;accent-color:var(--gold);cursor:pointer}
 /* LOADING SCREEN */
 .loading-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg)}
 .loading-screen .ls-logo{font-family:var(--serif);font-size:36px;color:var(--gold);animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
 `;
 
 /* ── CONSTANTS ─────────────────────────────────────────────────────────── */
