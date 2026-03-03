@@ -974,15 +974,15 @@ Health: ${healthScore}/100 | Streak: ${streak} days`;
         {addTab==="sms"&&(
           <div className="fg">
             <label className="fl">Paste your bank SMS alert</label>
-            <textarea className="inp ta" placeholder="Your GTBank account was debited with NGN4,800.00 at Chicken Republic..." value={smsText} onChange={e=>setSmsText(e.target.value)}/>
+            <textarea className="inp ta" placeholder="Your GTBank account was debited with NGN4,800.00 at Chicken Republic..." value={smsText} onChange={e=>setSmsText(e.target.value)} autoComplete="off"/>
             <button className="btn btn-s btn-sm btn-w" style={{marginTop:7}} onClick={handleSMSParse}>Parse Alert</button>
             {parsedSms&&!parsedSms.error&&<div className="card card-green card-sm" style={{marginTop:9}}>✓ Detected: <strong>{parsedSms.type==="debit"?"Debit":"Credit"}</strong> of <strong>{fmt(parsedSms.amount)}</strong>{parsedSms.merchant!=="Transaction"?` at ${parsedSms.merchant}`:""}</div>}
             {parsedSms?.error&&<div className="card card-red card-sm" style={{marginTop:9}}>Couldn't parse — fill in manually below.</div>}
           </div>
         )}
-        <div className="fg"><label className="fl">Merchant / Description</label><input className="inp" placeholder="e.g. Chicken Republic" value={form.merchant} onChange={e=>setForm(f=>({...f,merchant:e.target.value}))}/></div>
+        <div className="fg"><label className="fl">Merchant / Description</label><input className="inp" placeholder="e.g. Chicken Republic" value={form.merchant} onChange={e=>setForm(f=>({...f,merchant:e.target.value}))} autoComplete="off"/></div>
         <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12}}>
-          <div className="fg"><label className="fl">Amount (₦)</label><input className="inp" type="number" placeholder="0" value={form.amount} onChange={e=>setForm(f=>({...f,amount:e.target.value}))}/></div>
+          <div className="fg"><label className="fl">Amount (₦)</label><input className="inp" inputMode="decimal" placeholder="0" value={form.amount} onChange={e=>setForm(f=>({...f,amount:e.target.value}))} autoComplete="off"/></div>
           <div className="fg"><label className="fl">Type</label>
             <select className="sel" value={form.type} onChange={e=>setForm(f=>({...f,type:e.target.value}))}>
               <option value="debit">💸 Debit</option><option value="credit">💰 Credit</option>
@@ -997,7 +997,7 @@ Health: ${healthScore}/100 | Streak: ${streak} days`;
             </button>
           ))}</div>
         </div>
-        <div className="fg"><label className="fl">Note (optional)</label><input className="inp" placeholder="Any context…" value={form.note} onChange={e=>setForm(f=>({...f,note:e.target.value}))}/></div>
+        <div className="fg"><label className="fl">Note (optional)</label><input className="inp" placeholder="Any context…" value={form.note} onChange={e=>setForm(f=>({...f,note:e.target.value}))} autoComplete="off"/></div>
         <button className="btn btn-p btn-w" onClick={addTx}>Save Transaction</button>
         <button className="btn btn-s btn-w" style={{marginTop:8}} onClick={()=>setModal(null)}>Cancel</button>
       </div>
@@ -1009,8 +1009,8 @@ Health: ${healthScore}/100 | Streak: ${streak} days`;
       <div className="md">
         <div className="mh"/>
         <div className="mt">Log Income & Allocate</div>
-        <div className="fg"><label className="fl">Source</label><input className="inp" placeholder={itInfo?.id==="salary"?"e.g. February Salary":itInfo?.id==="freelance"?"e.g. Client — Logo project":"e.g. Sales revenue, Bonus…"} value={incomeForm.source} onChange={e=>setIncomeForm(f=>({...f,source:e.target.value}))}/></div>
-        <div className="fg"><label className="fl">Amount (₦)</label><input className="inp" type="number" placeholder="0" value={incomeForm.amount} onChange={e=>setIncomeForm(f=>({...f,amount:e.target.value}))}/></div>
+        <div className="fg"><label className="fl">Source</label><input className="inp" placeholder={itInfo?.id==="salary"?"e.g. February Salary":itInfo?.id==="freelance"?"e.g. Client — Logo project":"e.g. Sales revenue, Bonus…"} value={incomeForm.source} onChange={e=>setIncomeForm(f=>({...f,source:e.target.value}))} autoComplete="off"/></div>
+        <div className="fg"><label className="fl">Amount (₦)</label><input className="inp" inputMode="decimal" placeholder="0" value={incomeForm.amount} onChange={e=>setIncomeForm(f=>({...f,amount:e.target.value}))} autoComplete="off"/></div>
         <div className="divider"/>
         <div style={{fontFamily:"var(--serif)",fontSize:16,fontWeight:600,marginBottom:3}}>Allocate This Money</div>
         <div style={{fontSize:12,color:"var(--text3)",marginBottom:14}}>Decide where it goes before you spend it.</div>
@@ -1050,7 +1050,7 @@ Health: ${healthScore}/100 | Streak: ${streak} days`;
         </div>
         <div className="fg">
           <label className="fl">Monthly Limit (₦)</label>
-          <input className="inp" type="number" placeholder="e.g. 20000" value={goalForm.amount} onChange={e=>setGoalForm(f=>({...f,amount:e.target.value}))}/>
+          <input className="inp" inputMode="decimal" placeholder="e.g. 20000" value={goalForm.amount} onChange={e=>setGoalForm(f=>({...f,amount:e.target.value}))} autoComplete="off"/>
           {goalForm.amount&&goalForm.category&&(
             <div style={{fontSize:12,color:"var(--text3)",marginTop:6}}>
               Current spend on {CATEGORIES.find(c=>c.id===goalForm.category)?.label}: <strong style={{color:"var(--text)"}}>{fmt(txs.filter(t=>t.type==="debit"&&t.category===goalForm.category).reduce((s,t)=>s+t.amount,0))}</strong>
@@ -1073,7 +1073,7 @@ Health: ${healthScore}/100 | Streak: ${streak} days`;
         <div className="md">
           <div className="mh"/>
           <div className="mt">Edit Profile</div>
-          <div className="fg"><label className="fl">Your Name</label><input className="inp" value={n} onChange={e=>setN(e.target.value)}/></div>
+          <div className="fg"><label className="fl">Your Name</label><input className="inp" value={n} onChange={e=>setN(e.target.value)} autoComplete="off"/></div>
           <div className="fg">
             <label className="fl">Income Type</label>
             <div className="ob-grid" style={{marginTop:6}}>
